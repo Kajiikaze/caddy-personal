@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE_NAME: caddy
+  IMAGE_NAME: caddy-kaze
   FINGERPRINT_KEY: custom.caddy.fingerprint
 
 jobs:
@@ -226,7 +226,7 @@ jobs:
             CADDY_L4_REF=${{ steps.check.outputs.l4_sha }}
             CLOUDFLARE_REF=${{ steps.check.outputs.cf_sha }}
           labels: |
-            org.opencontainers.image.title=custom-caddy
+            org.opencontainers.image.title=caddy-kaze
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.version=${{ steps.check.outputs.caddy_version }}
             org.opencontainers.image.revision=${{ github.sha }}
@@ -238,7 +238,7 @@ jobs:
             custom.caddy.builder-digest=${{ steps.check.outputs.builder_digest }}
             custom.caddy.runtime-digest=${{ steps.check.outputs.runtime_digest }}
           annotations: |
-            index:org.opencontainers.image.title=custom-caddy
+            index:org.opencontainers.image.title=caddy-kaze
             index:org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             index:org.opencontainers.image.version=${{ steps.check.outputs.caddy_version }}
             index:org.opencontainers.image.revision=${{ github.sha }}
